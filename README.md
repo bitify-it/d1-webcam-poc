@@ -12,8 +12,6 @@ d1 is a *decision model*: it answers typed questions (`choice`, `box`, …) in a
 
 ![The demo page: webcam with hand/face boxes, probability bars, metrics charts and KPIs](assets/readme-demo.jpg)
 
-*Interface shown in Italian — the EN/IT switch is at the top right.*
-
 ## What you get
 
 - A web page (vanilla JS, no framework, no build step; UI auto-detects English/Italian
