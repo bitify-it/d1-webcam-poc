@@ -36,8 +36,16 @@ uv sync
 uv run poc-d1
 ```
 
-Open <http://127.0.0.1:8049> and press **«Start camera»**. The first run downloads
-`LiquidAI/d1-2B-MLX-8bit` (~2.2 GB) into the standard Hugging Face cache.
+Open <http://127.0.0.1:8049> and press **«Start camera»**.
+
+**First run:** the model (`LiquidAI/d1-2B-MLX-8bit`, ~2.2 GB) is downloaded
+automatically from Hugging Face into your standard HF cache (`~/.cache/huggingface`)
+— a few minutes depending on your connection, and ~2.5 GB of free disk. The terminal
+shows a progress bar while it downloads. To prefetch it ahead of time instead:
+
+```bash
+uv run hf download LiquidAI/d1-2B-MLX-8bit
+```
 
 The metrics panel needs `brew install mactop` (optional: without it, the panel stays
 off). Use Safari or Chrome: in-app/embedded browsers often block `getUserMedia`.
@@ -90,6 +98,24 @@ Binds to `127.0.0.1` only.
   public demo [ivanfioravanti/mlx-d1-gestures] was an architectural reference only:
   it has no license and **no code was copied from it**.
 - A deeper (Italian) write-up of the design analysis is in [ANALISI_TECNICA.md](ANALISI_TECNICA.md).
+
+## Non-Apple Silicon?
+
+This PoC is written and benchmarked on **Apple Silicon**, the only tested target.
+What to expect elsewhere:
+
+- `uv sync` installs (MLX ships Linux/Windows wheels too) and the app starts, model
+  download included.
+- Without an Apple GPU, MLX runs on CPU: expect seconds per frame, not 122 ms — not
+  real-time.
+- The metrics panel degrades gracefully (`mactop` is macOS-only): it shows
+  "mactop not installed" and everything else keeps working.
+
+For real speed on other hardware the runtime must change: `app/engine.py` is the
+**only** module importing mlx-vlm. Reimplementing `load_model()`/`decide()` with
+`transformers` (PyTorch weights of `LiquidAI/d1-2B`, `trust_remote_code`) or
+llama.cpp is the path — answer decoding (boxes, calibration) lives in
+`mlx_vlm/models/d1_lfm3_vl/` and would need porting. Contributions welcome.
 
 ## Not for production
 

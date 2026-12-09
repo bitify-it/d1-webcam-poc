@@ -6,6 +6,7 @@ per esempio Transformers su GPU Linux, cambia solo questo file.
 
 import time
 
+from huggingface_hub import try_to_load_from_cache
 from mlx_vlm import load
 from PIL import Image
 
@@ -31,6 +32,11 @@ def load_model() -> None:
     (compilazione dei kernel Metal, allocazioni).
     """
     global _model
+    # Avviso esplicito del download (~2,2 GB): load() mostrerebbe solo la sua barra,
+    # l'utente capisce che il primo avvio è lungo e non è un blocco. Sonda su
+    # config.json: se è in cache, il repo è già stato scaricato.
+    if try_to_load_from_cache(MODEL_ID, "config.json") is None:
+        print("Model not in cache: downloading ~2.2 GB to ~/.cache/huggingface (first run only) ...")
     _model, _ = load(MODEL_ID)
     # Controllo subito che le domande siano valide: meglio fallire all'avvio
     # che al primo frame.

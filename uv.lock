@@ -646,6 +646,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "huggingface-hub" },
     { name = "mlx-vlm" },
     { name = "pillow" },
     { name = "uvicorn" },
@@ -654,6 +655,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "huggingface-hub", specifier = ">=0.25" },
     { name = "mlx-vlm", specifier = "==0.7.11" },
     { name = "pillow", specifier = ">=10" },
     { name = "uvicorn", specifier = ">=0.32" },
