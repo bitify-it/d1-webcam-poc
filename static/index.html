@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>d1 webcam decisions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="eyebrow">webcam → decisions · zero tokens generated · locale</p>
+    <h1>d1: un modello che decide, senza scrivere una parola.</h1>
+    <p class="lead">
+      <b>d1-2B</b> di Liquid AI guarda ogni frame della webcam e risponde a domande tipizzate
+      (che gesto? che espressione? dove sono mano e viso?) con le loro probabilità,
+      <b>in un solo forward pass</b> con <b>mlx-vlm</b>. Non genera token e nulla lascia il Mac.
+    </p>
+  </header>
+
+  <main>
+    <!-- Video della webcam con i riquadri disegnati sopra (in percentuale). -->
+    <div class="left">
+      <section class="stage">
+        <video id="video" autoplay muted playsinline></video>
+        <div id="overlay"></div>
+        <p id="placeholder">Premi «Avvia camera»</p>
+      </section>
+
+      <!-- Metriche della macchina (mactop): uso di GPU e Neural Engine, watt del Mac. -->
+      <section class="metrics">
+        <p class="legend">
+          <span class="dot gpu"></span>GPU <span class="dot ane"></span>Neural Engine (busy %)
+          <span class="dot watt"></span>potenza Mac (W) · ultimi 60 s
+          <span id="metrics-note"></span>
+        </p>
+        <div class="charts">
+          <canvas id="chart-busy" height="120"></canvas>
+          <canvas id="chart-watts" height="120"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pannello dei risultati: riepilogo, barre di probabilità, KPI e comandi. -->
+    <section class="panel">
+      <!-- Card e barre si generano da app.js a partire dalle domande attive. -->
+      <div id="summary" class="summary"></div>
+      <div id="bars"></div>
+
+      <div class="kpis">
+        <span class="kpi">ms per decisione <b id="kpi-ms">–</b></span>
+        <span class="kpi">input tokens <b id="kpi-tokens">–</b></span>
+        <span class="kpi">tokens generated <b id="kpi-out">–</b></span>
+        <span class="kpi">decisions/s <b id="kpi-rate">–</b></span>
+      </div>
+
+      <div class="actions">
+        <button id="start" class="primary">Avvia camera</button>
+        <button id="stop" disabled>Ferma</button>
+        <select id="camera" aria-label="Fotocamera" title="Fotocamera da usare (la scelta viene ricordata)"></select>
+      </div>
+      <p id="status" class="status">connessione al server…</p>
+
+      <!-- Confronto con un modello generativo: una frase libera, su richiesta. -->
+      <div class="describe">
+        <button id="describe" disabled>Descrivi la scena (LFM3-VL)</button>
+        <p id="describe-text" class="describe-text"></p>
+      </div>
+
+      <!-- Raccolta del test set (blocco A): salva il frame con le etichette scelte. -->
+      <div class="sampler">
+        <span class="label">Test set · <b id="sample-count">0</b> foto</span>
+        <div class="sampler-row">
+          <select id="sample-hand" aria-label="Gesto atteso"></select>
+          <select id="sample-face" aria-label="Espressione attesa"></select>
+        </div>
+        <div class="sampler-row">
+          <button id="save-now" disabled>Salva frame</button>
+          <button id="save-delay" disabled>Salva tra 3 s</button>
+        </div>
+        <p id="sample-status" class="status">avvia la camera, scegli le etichette giuste e salva</p>
+      </div>
+
+      <!-- Editor delle domande: JSON nello schema di d1. Vale fino al riavvio del server. -->
+      <details class="editor">
+        <summary>Domande al modello (modificabili)</summary>
+        <textarea id="questions-json" spellcheck="false" rows="16"></textarea>
+        <div class="sampler-row">
+          <button id="questions-apply">Applica</button>
+          <button id="questions-reset">Ripristina default</button>
+        </div>
+        <p id="questions-status" class="status">tipi supportati nella pagina: choice, noul, score, box (X_box = riquadro della domanda X)</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- app.js per primo: gli altri usano le sue funzioni ($, captureFrame, loadQuestions). -->
+  <script src="app.js"></script>
+  <script src="sampler.js"></script>
+  <script src="questions-editor.js"></script>
+  <script src="describe.js"></script>
+  <script src="metrics.js"></script>
+</body>
+</html>

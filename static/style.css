@@ -1,0 +1,130 @@
+/* Tema scuro sobrio, ispirato alla demo di riferimento. Colori come variabili. */
+:root {
+  --bg: #0e0f11;
+  --surface: #17191c;
+  --border: #2a2d31;
+  --text: #e8e8e6;
+  --muted: #8c9096;
+  /* Un colore per domanda, nell'ordine (PALETTE in app.js). */
+  --hand: #f5a524;   /* arancio: prima domanda (mano) */
+  --face: #5b9cf5;   /* blu: seconda domanda (viso) */
+  --c3: #c084fc;
+  --c4: #3ccf8e;
+  --c5: #f472b6;
+  --c6: #facc15;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 40px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+}
+
+/* --- Intestazione --- */
+.eyebrow { font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font-size: 30px; margin: 6px 0 8px; letter-spacing: -.02em; }
+.lead { color: var(--muted); max-width: 1100px; margin: 0 0 24px; }
+.lead b { color: var(--text); }
+
+/* --- Layout: video a sinistra, pannello a destra --- */
+main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } body { padding: 16px; } }
+
+/* Colonna sinistra pinnata: video e metriche restano visibili mentre il
+   pannello a destra scorre con la pagina. Funziona perché main è una griglia
+   con align-items:start. Se lo schermo è più basso della colonna (video 16:9
+   + grafici), .left scrolla dentro sé stessa invece di tagliarsi.
+   Solo su desktop: a colonna singola (<900 px) il pin darebbe fastidio. */
+@media (min-width: 900px) {
+  .left {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}
+
+/* --- Video + riquadri --- */
+.stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+.stage video { display: block; width: 100%; height: 100%; object-fit: fill; }
+#overlay { position: absolute; inset: 0; pointer-events: none; }
+#placeholder { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); }
+
+/* --c = colore della domanda, impostato inline da app.js */
+.box { position: absolute; border: 2px solid var(--c); border-radius: 4px; transition: all .08s linear; }
+.box .tag {
+  position: absolute; left: -2px; bottom: 100%;
+  padding: 2px 8px; font: 600 13px var(--mono); color: #000; white-space: nowrap;
+  border-radius: 4px 4px 0 0; background: var(--c);
+}
+
+/* --- Pannello --- */
+.summary { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; }
+.card .label { display: block; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.card .top { font-size: 22px; font-weight: 600; }
+.summary { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+
+.bars { display: grid; gap: 4px; margin-bottom: 14px; }
+.bar { display: grid; grid-template-columns: 150px 1fr 44px; gap: 10px; align-items: center; font-size: 14px; }
+.bar .track { height: 6px; background: var(--surface); border-radius: 3px; overflow: hidden; }
+/* display:block è necessario: è uno <span> (inline) e senza questo width/height vengono ignorati. */
+.bar .fill { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--muted); transition: width .1s linear; }
+.bar.best .fill { background: var(--c); }
+.bar .pct { font: 13px var(--mono); text-align: right; color: var(--muted); }
+.bar.best .name, .bar.best .pct { color: var(--text); }
+.bar .name { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.kpis { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.kpi { font: 12px var(--mono); color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; }
+.kpi b { color: var(--hand); margin-left: 6px; }
+
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.actions select {
+  min-width: 0; max-width: 45%; font: 12px var(--mono); color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 8px 12px;
+}
+button {
+  font: 600 14px inherit; font-family: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; cursor: pointer;
+}
+button.primary { background: var(--text); color: var(--bg); }
+button:disabled { opacity: .4; cursor: default; }
+.status { font: 12px var(--mono); color: var(--muted); margin-top: 12px; }
+
+/* --- Metriche (sotto il video) --- */
+:root { --gpu: #f0603c; --ane: #3ccf8e; --watt: #e8e8e6; }
+.metrics { margin-top: 14px; }
+.legend { font: 12px var(--mono); color: var(--muted); margin: 0 0 8px; }
+.dot { display: inline-block; width: 10px; height: 2px; margin: 0 6px 3px 10px; vertical-align: middle; }
+.dot.gpu { background: var(--gpu); } .dot.ane { background: var(--ane); } .dot.watt { background: var(--watt); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.charts canvas { width: 100%; height: 120px; display: block; }
+
+/* --- Raccolta del test set --- */
+.sampler { margin-top: 24px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.sampler .label { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.sampler .label b { color: var(--text); }
+.sampler-row { display: flex; gap: 8px; margin-top: 10px; }
+.sampler select {
+  flex: 1; font: 14px inherit; font-family: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px;
+}
+.sampler .status { margin-top: 10px; }
+
+/* --- Descrivi la scena --- */
+.describe { margin-top: 16px; }
+.describe-text { margin: 10px 0 0; color: var(--text); font-size: 14px; }
+
+/* --- Editor delle domande --- */
+.editor { margin-top: 16px; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.editor summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.editor textarea {
+  width: 100%; margin-top: 10px; resize: vertical; font: 12px/1.4 var(--mono);
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+}

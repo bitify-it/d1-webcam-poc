@@ -1,0 +1,18 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+
+# File di lavoro degli agent (restano locali)
+.claude/
+AGENTS.md
+CLAUDE.md
+docs/
+
+# Test set: le foto etichettate contengono volti, restano solo sulla macchina.
+# evaluate.py legge questa cartella; la raccolta è descritta nel README.
+samples/*
+!samples/.gitkeep

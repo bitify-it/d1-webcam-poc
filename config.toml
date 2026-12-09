@@ -1,0 +1,27 @@
+# Configurazione della PoC: modelli e server.
+#
+# Per cambiare modello basta modificare qui e riavviare (`uv run poc-d1`).
+# I modelli si indicano con l'ID di Hugging Face (scaricati la prima volta nella
+# cache ~/.cache/huggingface) oppure con il percorso di una cartella locale.
+#
+# Ogni valore si può anche sovrascrivere al volo con una variabile d'ambiente,
+# indicata nel commento, per esempio:
+#   DECIDE_MODEL=LiquidAI/d1-2B-MLX-4bit uv run poc-d1
+
+[models]
+# Decision model per gesti, espressioni e riquadri (gira a ogni frame).
+# Alternative: LiquidAI/d1-2B-MLX-4bit, LiquidAI/d1-2B-MLX-fp16      (env: DECIDE_MODEL)
+decide = "LiquidAI/d1-2B-MLX-8bit"
+
+# Modello generativo per «Descrivi la scena» (solo su richiesta; si carica al primo uso).
+# Deve essere un modello visione-linguaggio supportato da mlx-vlm.         (env: DESCRIBE_MODEL)
+describe = "LiquidAI/LFM3-VL-2B-MLX-4bit"
+
+[describe]
+prompt = "Describe this webcam frame in one short sentence, in Italian."   # (env: DESCRIBE_PROMPT)
+max_tokens = 80
+temperature = 0.2
+
+[server]
+host = "127.0.0.1"   # solo locale: non cambiarlo senza pensare alla sicurezza
+port = 8049          # (env: PORT)
