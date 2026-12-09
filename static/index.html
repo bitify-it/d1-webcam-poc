@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,12 +8,16 @@
 </head>
 <body>
   <header>
-    <p class="eyebrow">webcam → decisions · zero tokens generated · locale</p>
-    <h1>d1: un modello che decide, senza scrivere una parola.</h1>
-    <p class="lead">
-      <b>d1-2B</b> di Liquid AI guarda ogni frame della webcam e risponde a domande tipizzate
-      (che gesto? che espressione? dove sono mano e viso?) con le loro probabilità,
-      <b>in un solo forward pass</b> con <b>mlx-vlm</b>. Non genera token e nulla lascia il Mac.
+    <!-- Lingua UI: auto-dal browser, la scelta resta in localStorage (i18n.js). -->
+    <nav id="lang-switch" data-i18n-title="lang.title">
+      <button data-lang="en">EN</button><button data-lang="it">IT</button>
+    </nav>
+    <p class="eyebrow" data-i18n="eyebrow">webcam → decisions · zero tokens generated · local</p>
+    <h1 data-i18n="h1">d1: a model that decides, without writing a word.</h1>
+    <p class="lead" data-i18n-html="lead">
+      <b>d1-2B</b> by Liquid AI watches every webcam frame and answers typed questions
+      (which gesture? which expression? where are the hand and face?) with their probabilities,
+      <b>in a single forward pass</b> with <b>mlx-vlm</b>. It generates no tokens, and nothing leaves the Mac.
     </p>
   </header>
 
@@ -23,14 +27,14 @@
       <section class="stage">
         <video id="video" autoplay muted playsinline></video>
         <div id="overlay"></div>
-        <p id="placeholder">Premi «Avvia camera»</p>
+        <p id="placeholder" data-i18n="stage.placeholder">Press «Start camera»</p>
       </section>
 
       <!-- Metriche della macchina (mactop): uso di GPU e Neural Engine, watt del Mac. -->
       <section class="metrics">
         <p class="legend">
           <span class="dot gpu"></span>GPU <span class="dot ane"></span>Neural Engine (busy %)
-          <span class="dot watt"></span>potenza Mac (W) · ultimi 60 s
+          <span class="dot watt"></span><span data-i18n="metrics.power">Mac power (W) · last 60 s</span>
           <span id="metrics-note"></span>
         </p>
         <div class="charts">
@@ -47,53 +51,55 @@
       <div id="bars"></div>
 
       <div class="kpis">
-        <span class="kpi">ms per decisione <b id="kpi-ms">–</b></span>
-        <span class="kpi">input tokens <b id="kpi-tokens">–</b></span>
-        <span class="kpi">tokens generated <b id="kpi-out">–</b></span>
-        <span class="kpi">decisions/s <b id="kpi-rate">–</b></span>
+        <span class="kpi"><span data-i18n="kpi.ms">ms per decision</span> <b id="kpi-ms">–</b></span>
+        <span class="kpi"><span data-i18n="kpi.tokens">input tokens</span> <b id="kpi-tokens">–</b></span>
+        <span class="kpi"><span data-i18n="kpi.out">tokens generated</span> <b id="kpi-out">–</b></span>
+        <span class="kpi"><span data-i18n="kpi.rate">decisions/s</span> <b id="kpi-rate">–</b></span>
       </div>
 
       <div class="actions">
-        <button id="start" class="primary">Avvia camera</button>
-        <button id="stop" disabled>Ferma</button>
-        <select id="camera" aria-label="Fotocamera" title="Fotocamera da usare (la scelta viene ricordata)"></select>
+        <button id="start" class="primary" data-i18n="btn.start">Start camera</button>
+        <button id="stop" disabled data-i18n="btn.stop">Stop</button>
+        <select id="camera" data-i18n-label="cam.label" data-i18n-title="cam.title"></select>
       </div>
-      <p id="status" class="status">connessione al server…</p>
+      <p id="status" class="status" data-i18n="status.connecting">connecting to the server…</p>
 
       <!-- Confronto con un modello generativo: una frase libera, su richiesta. -->
       <div class="describe">
-        <button id="describe" disabled>Descrivi la scena (LFM3-VL)</button>
+        <button id="describe" disabled data-i18n="btn.describe">Describe the scene (LFM3-VL)</button>
         <p id="describe-text" class="describe-text"></p>
       </div>
 
       <!-- Raccolta del test set (blocco A): salva il frame con le etichette scelte. -->
       <div class="sampler">
-        <span class="label">Test set · <b id="sample-count">0</b> foto</span>
+        <span class="label">Test set · <b id="sample-count">0</b> <span data-i18n="sampler.photos">photos</span></span>
         <div class="sampler-row">
-          <select id="sample-hand" aria-label="Gesto atteso"></select>
-          <select id="sample-face" aria-label="Espressione attesa"></select>
+          <select id="sample-hand" data-i18n-label="sampler.hand"></select>
+          <select id="sample-face" data-i18n-label="sampler.face"></select>
         </div>
         <div class="sampler-row">
-          <button id="save-now" disabled>Salva frame</button>
-          <button id="save-delay" disabled>Salva tra 3 s</button>
+          <button id="save-now" disabled data-i18n="btn.save">Save frame</button>
+          <button id="save-delay" disabled data-i18n="btn.save3">Save in 3 s</button>
         </div>
-        <p id="sample-status" class="status">avvia la camera, scegli le etichette giuste e salva</p>
+        <p id="sample-status" class="status" data-i18n="sampler.help">start the camera, pick the right labels and save</p>
       </div>
 
       <!-- Editor delle domande: JSON nello schema di d1. Vale fino al riavvio del server. -->
       <details class="editor">
-        <summary>Domande al modello (modificabili)</summary>
+        <summary data-i18n="q.summary">Model questions (editable)</summary>
         <textarea id="questions-json" spellcheck="false" rows="16"></textarea>
         <div class="sampler-row">
-          <button id="questions-apply">Applica</button>
-          <button id="questions-reset">Ripristina default</button>
+          <button id="questions-apply" data-i18n="btn.apply">Apply</button>
+          <button id="questions-reset" data-i18n="btn.reset">Restore defaults</button>
         </div>
-        <p id="questions-status" class="status">tipi supportati nella pagina: choice, noul, score, box (X_box = riquadro della domanda X)</p>
+        <p id="questions-status" class="status" data-i18n="q.help">supported types here: choice, noul, score, box (X_box = box of question X)</p>
       </details>
     </section>
   </main>
 
-  <!-- app.js per primo: gli altri usano le sue funzioni ($, captureFrame, loadQuestions). -->
+  <!-- i18n.js per primo (define t()); poi app.js: gli altri usano le sue funzioni
+       ($, captureFrame, loadQuestions, running). -->
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
   <script src="sampler.js"></script>
   <script src="questions-editor.js"></script>

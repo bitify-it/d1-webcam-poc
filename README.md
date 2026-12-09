@@ -10,11 +10,15 @@ d1 is a *decision model*: it answers typed questions (`choice`, `box`, …) in a
 **single forward pass**, **generating zero tokens**. It runs in-process with
 [mlx-vlm] inside a thin FastAPI backend.
 
+![The demo page: webcam with hand/face boxes, probability bars, metrics charts and KPIs](assets/readme-demo.jpg)
+
+*Interface shown in Italian — the EN/IT switch is at the top right.*
+
 ## What you get
 
-- A web page (vanilla JS, no framework, no build step — UI in Italian): live video,
-  bounding boxes over it, probability bars, KPIs (ms per decision, HTTP round trip,
-  input/output tokens, decisions per second).
+- A web page (vanilla JS, no framework, no build step; UI auto-detects English/Italian
+  with an EN/IT switch): live video, bounding boxes over it, probability bars, KPIs
+  (ms per decision, HTTP round trip, input/output tokens, decisions per second).
 - **Metrics panel**: GPU %, Neural Engine %, watts (last 60 s), sampled with
   [mactop] and served by `/metrics`.
 - **Live questions editor**: rewrite the questions from the page; d1 validates them

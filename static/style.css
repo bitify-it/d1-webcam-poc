@@ -17,6 +17,10 @@
 
 * { box-sizing: border-box; }
 
+/* L'attributo hidden deve vincere su qualunque display: senza questa regola lo
+   stile esplicito di #placeholder (display: grid) lo rende visibile sopra il video. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   padding: 32px 40px;
@@ -128,3 +132,12 @@ button:disabled { opacity: .4; cursor: default; }
   width: 100%; margin-top: 10px; resize: vertical; font: 12px/1.4 var(--mono);
   color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px;
 }
+
+/* --- Selettore lingua UI (EN/IT) --- */
+#lang-switch { position: absolute; top: 20px; right: 24px; }
+#lang-switch button {
+  font: 11px var(--mono); letter-spacing: .08em; padding: 4px 8px; cursor: pointer;
+  color: var(--muted); background: transparent; border: 1px solid var(--border); border-radius: 6px;
+}
+#lang-switch button.active { color: var(--text); border-color: var(--text); }
+body { position: relative; } /* ancora il selettore in alto a destra sulla pagina */

@@ -6,6 +6,7 @@
 //
 // Il disegno è GENERICO: la pagina si costruisce a partire dalle domande attive
 // (GET /questions), così funziona anche quando le domande si cambiano dalla pagina.
+// Le stringhe per l'utente passano da t() (i18n.js, caricato prima di questo file).
 // Altri file: sampler.js (test set), questions-editor.js (editor), metrics.js (grafici).
 
 // ---------- Configurazione ----------
@@ -15,7 +16,7 @@
 const LABELS = {
   hand: {
     thumbs_up: "👍 Thumbs up", thumbs_down: "👎 Thumbs down", ok: "👌 OK",
-    peace: "✌️ Peace / Victory", open_palm: "🖐️ Open palm", heart: "🫶 Mani a cuore",
+    peace: "✌️ Peace / Victory", open_palm: "🖐️ Open palm", heart: "🫶 Heart hands",
     middle_finger: "🖕 Middle finger", fist: "👊 Fist", none: "· No gesture",
   },
   face: {
@@ -109,9 +110,9 @@ async function refreshCameras() {
   const all = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
   const devices = all.filter((d) => d.deviceId);
   const chosen = cameraId();
-  $("camera").innerHTML = '<option value="">Fotocamera di sistema</option>'
-    + (devices.length || !all.length ? "" : "<option disabled>«Avvia camera» per vedere i nomi</option>")
-    + devices.map((d, i) => `<option value="${d.deviceId}">${d.label || `Fotocamera ${i + 1}`}</option>`).join("");
+  $("camera").innerHTML = `<option value="">${t("cam.system")}</option>`
+    + (devices.length || !all.length ? "" : `<option disabled>${t("cam.hint")}</option>`)
+    + devices.map((d, i) => `<option value="${d.deviceId}">${d.label || t("cam.n", { n: i + 1 })}</option>`).join("");
   $("camera").value = devices.some((d) => d.deviceId === chosen) ? chosen : "";
 }
 
@@ -139,7 +140,7 @@ function stopCamera() {
   smoothed = {}; // alla ripartenza non mescolare con i frame vecchi
   $("placeholder").hidden = false;
   toggleButtons();
-  setStatus("fermo");
+  setStatus(t("status.idle"));
 }
 
 function toggleButtons() {
@@ -171,7 +172,7 @@ async function loop() {
       if (!running) break; // l'utente ha premuto Ferma mentre aspettavamo
       render(out, performance.now() - sent);
     } catch (err) {
-      setStatus(`errore: ${err.message}`);
+      setStatus(t("status.error", { msg: err.message }));
       await new Promise((r) => setTimeout(r, 1000)); // riprova tra 1 s
     }
   }
@@ -197,7 +198,7 @@ function render(out, roundTripMs) {
   $("kpi-tokens").textContent = out.usage.input_tokens;
   $("kpi-out").textContent = out.usage.output_tokens;
   $("kpi-rate").textContent = rate.toFixed(1);
-  setStatus(`live · round trip ${Math.round(roundTripMs)} ms`);
+  setStatus(t("status.live", { ms: Math.round(roundTripMs) }));
 }
 
 // Card di riepilogo + una barra per opzione. Per "noul" c'è una sola barra (P del sì).
@@ -278,13 +279,13 @@ const setStatus = (text) => ($("status").textContent = text);
 
 // ---------- Avvio ----------
 
-$("start").addEventListener("click", () => startCamera().catch((e) => setStatus(`camera: ${e.message}`)));
+$("start").addEventListener("click", () => startCamera().catch((e) => setStatus(t("status.camera", { msg: e.message }))));
 $("stop").addEventListener("click", stopCamera);
 
 // Scelta fotocamera: la ricordo e, se la camera è attiva, riavvio lo stream.
 $("camera").addEventListener("change", () => {
   localStorage.setItem(CAMERA_KEY, $("camera").value);
-  if (running) { stopCamera(); startCamera().catch((e) => setStatus(`camera: ${e.message}`)); }
+  if (running) { stopCamera(); startCamera().catch((e) => setStatus(t("status.camera", { msg: e.message }))); }
 });
 // Periferiche che si collegano/staccano (es. Continuity Camera dell'iPhone).
 navigator.mediaDevices.addEventListener("devicechange", refreshCameras);
@@ -292,5 +293,5 @@ navigator.mediaDevices.addEventListener("devicechange", refreshCameras);
 refreshCameras();
 loadQuestions();
 fetch("/status").then((r) => r.json())
-  .then((s) => setStatus(s.ready ? `pronto · ${s.model}` : "modello in caricamento…"))
-  .catch(() => setStatus("server non raggiungibile"));
+  .then((s) => setStatus(s.ready ? t("status.ready", { model: s.model }) : t("status.loading")))
+  .catch(() => setStatus(t("status.offline")));

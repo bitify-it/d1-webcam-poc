@@ -55,7 +55,7 @@ def set_questions(questions: dict) -> dict:
     """
     global _questions
     if not isinstance(questions, dict) or not 1 <= len(questions) <= MAX_QUESTIONS:
-        raise ValueError(f"servono da 1 a {MAX_QUESTIONS} domande, come oggetto nome -> domanda")
+        raise ValueError(f"expected 1 to {MAX_QUESTIONS} questions, as an object name -> question")
     _model.engine.named(questions)  # la validazione di mlx-vlm spiega cosa non va
     _questions = questions
     return _questions
@@ -75,7 +75,7 @@ def decide(image: Image.Image) -> dict:
     di inferenza misurato lato server.
     """
     if _model is None:
-        raise RuntimeError("modello non ancora caricato")
+        raise RuntimeError("model not loaded yet")
     # MLX non va usato da più thread insieme: il lock è condiviso con describe.py.
     with GPU_LOCK:
         start = time.perf_counter()

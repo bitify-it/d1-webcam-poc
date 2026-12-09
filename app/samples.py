@@ -19,7 +19,7 @@ def save_sample(jpeg: bytes, hand: str, face: str) -> dict:
     """
     for name, value in (("hand", hand), ("face", face)):
         if value not in QUESTIONS[name]["criteria"]:
-            raise ValueError(f"'{value}' non è un'opzione valida per '{name}'")
+            raise ValueError(f"'{value}' is not a valid option for '{name}'")
 
     SAMPLES_DIR.mkdir(exist_ok=True)
     # Data e ora fino ai millisecondi: nomi unici e in ordine di scatto.

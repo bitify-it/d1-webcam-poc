@@ -10,11 +10,14 @@ d1 è un *decision model*: risponde a domande tipizzate (`choice`, `box`, …) i
 solo forward pass**, **senza generare token**. Gira in-process con [mlx-vlm] dentro
 un backend FastAPI essenziale.
 
+![La pagina della demo: webcam con riquadri mano/viso, barre di probabilità, grafici e KPI](assets/readme-demo.jpg)
+
 ## Cosa trovi
 
-- Una pagina web (JS semplice, senza framework né build step — interfaccia in
-  italiano): video live, riquadri sovrapposti, barre di probabilità, KPI (ms per
-  decisione, round trip HTTP, token in ingresso/uscita, decisioni/s).
+- Una pagina web (JS semplice, senza framework né build step; interfaccia inglese o
+  italiana auto-dal browser, con selettore EN/IT in alto a destra): video live,
+  riquadri sovrapposti, barre di probabilità, KPI (ms per decisione, round trip
+  HTTP, token in ingresso/uscita, decisioni/s).
 - **Pannello metriche**: GPU %, Neural Engine %, watt (ultimi 60 s), campionati con
   [mactop] ed esposti da `/metrics`.
 - **Domande modificabili al volo**: le riscrivi dalla pagina; d1 le valida e le usa

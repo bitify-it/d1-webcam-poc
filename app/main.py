@@ -32,9 +32,10 @@ STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """All'avvio carica il modello, così la prima richiesta è già veloce."""
-    print(f"Carico {engine.MODEL_ID} ...")
+    # I messaggi del terminale sono in inglese: il repo è pubblico.
+    print(f"Loading {engine.MODEL_ID} ...")
     engine.load_model()
-    print(f"Pronto: http://{HOST}:{PORT}")
+    print(f"Ready: http://{HOST}:{PORT}")
     yield
 
 
@@ -51,11 +52,11 @@ async def read_image(request: Request) -> tuple[bytes, Image.Image]:
     """Legge il body come JPEG: restituisce i byte e l'immagine decodificata (400 se non valido)."""
     body = await request.body()
     if not body or len(body) > MAX_IMAGE_BYTES:
-        raise HTTPException(400, "serve un'immagine JPEG fino a 4 MB")
+        raise HTTPException(400, "a JPEG image up to 4 MB is required")
     try:
         return body, Image.open(io.BytesIO(body)).convert("RGB")
     except UnidentifiedImageError:
-        raise HTTPException(400, "immagine non leggibile")
+        raise HTTPException(400, "unreadable image")
 
 
 @app.post("/run")

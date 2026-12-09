@@ -8,16 +8,16 @@ async function describeScene() {
   const button = $("describe");
   const text = $("describe-text");
   button.disabled = true;
-  text.textContent = "LFM3-VL sta scrivendo… (al primo uso carica il modello, qualche secondo)";
+  text.textContent = t("describe.writing");
   try {
     const frame = await captureFrame();
     const res = await fetch("/describe", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: frame });
     const out = await res.json();
     text.textContent = res.ok
-      ? `«${out.text}» · ${out.ms} ms · ${out.output_tokens ?? "?"} token generati`
-      : `errore: ${out.detail}`;
+      ? t("describe.result", { text: out.text, ms: out.ms, tok: out.output_tokens ?? "?" })
+      : t("status.error", { msg: out.detail });
   } catch (e) {
-    text.textContent = `errore: ${e.message}`;
+    text.textContent = t("status.error", { msg: e.message });
   }
   button.disabled = !running;
 }

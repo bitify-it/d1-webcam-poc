@@ -16,7 +16,7 @@ async function pollMetrics() {
     const data = await res.json();
     const note = document.getElementById("metrics-note");
     if (!data.available) {
-      note.textContent = " · mactop non installato (brew install mactop)";
+      note.textContent = t("metrics.mactop");
       return; // niente più richieste: senza mactop non ci sono dati
     }
     note.textContent = "";
@@ -59,7 +59,7 @@ function drawChart(id, now, maxY, unit, series) {
     ctx.fillText(`${Math.round(v)}${unit}`, 0, y(v) + 3);
   }
   ctx.fillText("-60 s", pad.left, h - 4);
-  ctx.fillText("ora", w - pad.right - 18, h - 4);
+  ctx.fillText(t("metrics.now"), w - pad.right - 18, h - 4);
 
   // Linee e, a destra, l'ultimo valore di ogni serie.
   for (const { color, points } of series) {
