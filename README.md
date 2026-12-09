@@ -21,7 +21,7 @@ d1 is a *decision model*: it answers typed questions (`choice`, `box`, …) in a
   [mactop] and served by `/metrics`.
 - **Live questions editor**: rewrite the questions from the page; d1 validates them
   and uses them from the next frame. No retraining, no restart.
-- **"Descrivi la scena"**: one free sentence about the frame from the generative
+- **"Describe the scene"**: one free sentence about the frame from the generative
   LFM3-VL model — also loaded in-process, on demand. This is the deliberate contrast:
   deciding (d1, ~120 ms, 0 tokens) vs writing (LFM3-VL, ~250 ms per sentence).
 - **Test-set helpers**: capture labeled frames straight from the page (they stay on
@@ -36,7 +36,7 @@ uv sync
 uv run poc-d1
 ```
 
-Open <http://127.0.0.1:8049> and press **«Avvia camera»**. The first run downloads
+Open <http://127.0.0.1:8049> and press **«Start camera»**. The first run downloads
 `LiquidAI/d1-2B-MLX-8bit` (~2.2 GB) into the standard Hugging Face cache.
 
 The metrics panel needs `brew install mactop` (optional: without it, the panel stays
