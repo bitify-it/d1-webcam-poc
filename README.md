@@ -17,7 +17,7 @@ d1 is a *decision model*: it answers typed questions (`choice`, `box`, …) in a
 **single forward pass**, **generating zero tokens**. It runs in-process with
 [mlx-vlm] inside a thin FastAPI backend.
 
-![The demo page: webcam with hand/face boxes, probability bars, metrics charts and KPIs](assets/readme-demo.jpg)
+![The demo page: webcam with hand/face boxes, probability bars, metrics charts and KPIs](assets/readme-demo.gif)
 
 ## What you get
 

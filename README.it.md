@@ -17,7 +17,7 @@ d1 è un *decision model*: risponde a domande tipizzate (`choice`, `box`, …) i
 solo forward pass**, **senza generare token**. Gira in-process con [mlx-vlm] dentro
 un backend FastAPI essenziale.
 
-![La pagina della demo: webcam con riquadri mano/viso, barre di probabilità, grafici e KPI](assets/readme-demo.jpg)
+![La pagina della demo: webcam con riquadri mano/viso, barre di probabilità, grafici e KPI](assets/readme-demo.gif)
 
 ## Cosa trovi
 

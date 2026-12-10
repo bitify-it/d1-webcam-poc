@@ -6,6 +6,9 @@ __pycache__/
 # Sistema
 .DS_Store
 
+# Appoggio locale degli agent (frame di verifica, residui di conversione): mai nel repo
+.tmp/
+
 # File di lavoro degli agent (restano locali)
 .claude/
 AGENTS.md
