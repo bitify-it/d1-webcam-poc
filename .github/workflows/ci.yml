@@ -1,0 +1,19 @@
+name: CI
+
+# Controlli economici e garantiti: niente download del modello (2,2 GB) né inferenza.
+# Scopo: dare fiducia (badge verde) e intercettare errori di sintassi/refactoring.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Syntax check
+        run: uv run python -m compileall -q app scripts

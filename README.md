@@ -1,5 +1,12 @@
 # d1 webcam decisions — a local PoC
 
+[![CI](https://github.com/bitify-it/d1-webcam-poc/actions/workflows/ci.yml/badge.svg)](https://github.com/bitify-it/d1-webcam-poc/actions/workflows/ci.yml)
+![Platform: Apple Silicon](https://img.shields.io/badge/platform-Apple%20Silicon-black?logo=apple)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)
+![License MIT](https://img.shields.io/badge/license-MIT-yellow)
+![122 ms per decision](https://img.shields.io/badge/decision-122%20ms-orange)
+![0 tokens generated](https://img.shields.io/badge/tokens%20generated-0-green)
+
 🇮🇹 **Leggi in italiano: [README.it.md](README.it.md)**
 
 A small proof of concept: **webcam → LiquidAI d1-2B → hand gesture + facial
